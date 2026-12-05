@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\Cursor;
+use Illuminate\Pagination\CursorPaginator;
 use Illuminate\Pagination\LengthAwarePaginator;
 use TheSoftPulze\LaravibeStandards\Resources\AppResourceCollection;
 use TheSoftPulze\LaravibeStandards\Tests\Fixtures\Resources\UserCollection;
@@ -106,4 +108,28 @@ it('guesses the collected resource for a paginated collection', function () {
     $result = new UserCollection($paginator)->toInertia();
 
     expect($result['data'])->toBe([['id' => 7, 'display_name' => 'Alice']]);
+});
+
+it('keeps cursors for a cursor-paginated collection', function () {
+    $users = collect([7, 8, 9])->map(fn (int $id): User => new User()->forceFill(['id' => $id, 'name' => 'User '.$id]));
+
+    $paginator = new CursorPaginator(
+        items: $users,
+        perPage: 2,
+        cursor: new Cursor(['id' => 6]),
+        options: ['path' => 'http://localhost/users', 'parameters' => ['id']],
+    );
+
+    $result = new UserCollection($paginator)->toInertia();
+
+    expect($result['data'])->toHaveCount(2)
+        ->and($result['links']['next'])->toStartWith('http://localhost/users?cursor=')
+        ->and($result['links']['prev'])->toStartWith('http://localhost/users?cursor=')
+        ->and($result['meta'])->toBe([
+            'path' => 'http://localhost/users',
+            'per_page' => 2,
+            'next_cursor' => $paginator->nextCursor()?->encode(),
+            'prev_cursor' => $paginator->previousCursor()?->encode(),
+        ])
+        ->and($result['meta']['next_cursor'])->not->toBeNull();
 });

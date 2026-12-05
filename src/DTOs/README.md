@@ -71,6 +71,8 @@ $json = $dto->toJson();
 $attributes = $dto->toEloquent();
 ```
 
+Request input arrives as strings, so hydration casts it to the constructor types: numeric strings become `int` or `float`, a numeric string matches an int-backed enum case, and a date parameter accepts a date string or an int Unix timestamp (read as UTC). A value that can't be cast, including an unparseable date, throws an `InvalidArgumentException` naming the DTO and the property.
+
 ## Immutably Updating a DTO
 
 ```php

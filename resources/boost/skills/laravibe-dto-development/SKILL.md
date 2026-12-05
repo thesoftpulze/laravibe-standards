@@ -78,9 +78,9 @@ Values are cast to the parameter type:
 | `int`, `float`                                   | numbers and numeric strings                                                      |
 | `bool`                                           | booleans and `"1"`, `"0"`, `"true"`, `"false"`, `"on"`, `"off"`, `"yes"`, `"no"` |
 | `string`                                         | strings, numbers, booleans                                                       |
-| backed enum                                      | its backing value                                                                |
+| backed enum                                      | its backing value, or a numeric string for an int-backed enum                    |
 | unit enum                                        | the case name                                                                    |
-| `DateTimeInterface`, `Carbon`, `CarbonImmutable` | date strings and timestamps                                                      |
+| `DateTimeInterface`, `Carbon`, `CarbonImmutable` | date strings and Unix timestamps (as int, in UTC)                                |
 | another DTO (any class with `fromArray()`)       | a nested array                                                                   |
 
 A missing key falls back to the parameter default, then to `null` when the type is nullable. Otherwise, and for any value that can't be cast, an `InvalidArgumentException` is thrown with the class and property name.

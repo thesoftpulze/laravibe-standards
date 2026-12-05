@@ -107,7 +107,7 @@ return inertia('users/Index', [
 ]);
 ```
 
-`toInertia()` on a single resource returns its fields without the `data` wrapper. On a paginated collection it returns `data`, `links` (`first`, `last`, `prev`, `next`), and `meta` (`current_page`, `from`, `last_page`, `path`, `per_page`, `to`, `total`). On a plain collection it returns the list of items.
+`toInertia()` on a single resource returns its fields without the `data` wrapper. On a paginated collection it returns `data`, `links` (`first`, `last`, `prev`, `next`), and `meta` (`current_page`, `from`, `last_page`, `path`, `per_page`, `to`, `total`). On a cursor-paginated collection `links.first` and `links.last` are `null` and `meta` holds `path`, `per_page`, `next_cursor`, and `prev_cursor`. On a plain collection it returns the list of items.
 
 ## Anti-patterns
 
