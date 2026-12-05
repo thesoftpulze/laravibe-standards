@@ -139,6 +139,17 @@ The paginated shape is:
 ]
 ```
 
+A cursor-paginated collection (`User::cursorPaginate()`) keeps the same `links` keys, with `first` and `last` set to `null`, and its `meta` holds the cursors instead of page counts:
+
+```php
+'meta' => [
+    'path'        => 'https://app.test/users',
+    'per_page'    => 15,
+    'next_cursor' => 'eyJpZCI6MTUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0',
+    'prev_cursor' => null,
+],
+```
+
 ## Conventions
 
 - Extend `AppResource`, not `JsonResource` directly.

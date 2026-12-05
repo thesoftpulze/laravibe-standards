@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace TheSoftPulze\LaravibeStandards\DTOs\Concerns;
 
 use BackedEnum;
+use DateMalformedStringException;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
 use JsonException;
 use ReflectionClass;
+use ReflectionEnum;
 use ReflectionNamedType;
 use ReflectionType;
 use ReflectionUnionType;
@@ -381,12 +383,13 @@ trait AsDTO
                 }
 
                 if (is_string($value) || is_int($value)) {
-                    return ['matched' => true, 'value' => static::castDateTimeClass(new DateTimeImmutable((string) $value), $classType)];
+                    return ['matched' => true, 'value' => static::castDateTimeClass(static::parseDateTime($value, $parameter['name']), $classType)];
                 }
             }
 
             if (is_subclass_of($classType, BackedEnum::class) && (is_string($value) || is_int($value))) {
-                $enum = $classType::tryFrom($value);
+                $backingValue = static::toEnumBackingValue($value, $classType);
+                $enum = $backingValue === null ? null : $classType::tryFrom($backingValue);
 
                 if ($enum instanceof BackedEnum) {
                     return ['matched' => true, 'value' => $enum];
@@ -403,6 +406,35 @@ trait AsDTO
         }
 
         return ['matched' => false, 'value' => $value];
+    }
+
+    private static function parseDateTime(int|string $value, string $property): DateTimeImmutable
+    {
+        try {
+            return new DateTimeImmutable(is_int($value) ? '@'.$value : $value);
+        } catch (DateMalformedStringException $exception) {
+            throw new InvalidArgumentException('Invalid date for property ['.$property.'] on '.static::class.': '.$exception->getMessage(), 0, $exception);
+        }
+    }
+
+    /**
+     * @param  class-string<BackedEnum>  $enumClass
+     */
+    private static function toEnumBackingValue(int|string $value, string $enumClass): int|string|null
+    {
+        $backingType = (string) new ReflectionEnum($enumClass)->getBackingType();
+
+        if ($backingType === 'string') {
+            return (string) $value;
+        }
+
+        if (is_int($value)) {
+            return $value;
+        }
+
+        $int = filter_var($value, FILTER_VALIDATE_INT);
+
+        return $int === false ? null : $int;
     }
 
     /**

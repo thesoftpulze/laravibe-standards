@@ -219,6 +219,40 @@ it('casts backed enum from int value', function () {
     expect($dto->status)->toBe(AccountStatus::Active);
 });
 
+it('casts int-backed enum from numeric string', function () {
+    $dto = ContactDTO::fromArray([
+        'email' => 'test@example.com',
+        'registeredAt' => '2024-01-15T10:00:00+00:00',
+        'status' => '1',
+        'role' => 'Admin',
+        'profile' => ['name' => 'Alice'],
+    ]);
+
+    expect($dto->status)->toBe(AccountStatus::Active);
+});
+
+it('hydrates an int-backed enum from a plain request', function () {
+    $request = Request::create('/', 'POST', [
+        'email' => 'test@example.com',
+        'registeredAt' => '2024-01-15T10:00:00+00:00',
+        'status' => '1',
+        'role' => 'Admin',
+        'profile' => ['name' => 'Alice'],
+    ]);
+
+    expect(ContactDTO::from($request)->status)->toBe(AccountStatus::Active);
+});
+
+it('throws on a non-numeric string for an int-backed enum', function () {
+    ContactDTO::fromArray([
+        'email' => 'test@example.com',
+        'registeredAt' => '2024-01-15T10:00:00+00:00',
+        'status' => 'active',
+        'role' => 'Admin',
+        'profile' => ['name' => 'Alice'],
+    ]);
+})->throws(InvalidArgumentException::class, 'Invalid type for property [status]');
+
 it('casts unit enum from string name', function () {
     $dto = ContactDTO::fromArray([
         'email' => 'test@example.com',
@@ -244,6 +278,28 @@ it('casts DateTimeImmutable from string', function () {
 
     expect($dto->registeredAt)->toBeInstanceOf(DateTimeImmutable::class);
 });
+
+it('casts DateTimeImmutable from an int timestamp', function () {
+    $dto = ContactDTO::fromArray([
+        'email' => 'test@example.com',
+        'registeredAt' => 1700000000,
+        'status' => 1,
+        'role' => 'Admin',
+        'profile' => ['name' => 'Alice'],
+    ]);
+
+    expect($dto->registeredAt->format('c'))->toBe('2023-11-14T22:13:20+00:00');
+});
+
+it('throws InvalidArgumentException on an unparseable date string', function () {
+    ContactDTO::fromArray([
+        'email' => 'test@example.com',
+        'registeredAt' => 'not-a-date',
+        'status' => 1,
+        'role' => 'Admin',
+        'profile' => ['name' => 'Alice'],
+    ]);
+})->throws(InvalidArgumentException::class, 'Invalid date for property [registeredAt]');
 
 it('casts DateTimeImmutable from Carbon instance', function () {
     $carbon = new CarbonImmutable('2024-06-15T12:00:00+00:00');

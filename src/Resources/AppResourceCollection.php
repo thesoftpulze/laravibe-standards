@@ -93,6 +93,23 @@ class AppResourceCollection extends ResourceCollection
      */
     public function paginationInformation(Request $request, array $paginated, array $default): array
     {
+        if ($this->resource instanceof AbstractCursorPaginator) {
+            return [
+                'links' => [
+                    'first' => null,
+                    'last' => null,
+                    'prev' => $paginated['prev_page_url'] ?? null,
+                    'next' => $paginated['next_page_url'] ?? null,
+                ],
+                'meta' => [
+                    'path' => $paginated['path'] ?? null,
+                    'per_page' => $paginated['per_page'] ?? null,
+                    'next_cursor' => $paginated['next_cursor'] ?? null,
+                    'prev_cursor' => $paginated['prev_cursor'] ?? null,
+                ],
+            ];
+        }
+
         return [
             'links' => [
                 'first' => $paginated['first_page_url'] ?? null,
