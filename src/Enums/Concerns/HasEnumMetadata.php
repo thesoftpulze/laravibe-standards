@@ -52,12 +52,6 @@ trait HasEnumMetadata
             }
         }
 
-        $case = static::tryFromName((string) $value);
-
-        if ($case !== null) {
-            return $case;
-        }
-
         throw new InvalidArgumentException(sprintf('Invalid enum value [%s] for [%s].', (string) $value, static::class));
     }
 

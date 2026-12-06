@@ -35,6 +35,8 @@ php artisan vendor:publish --tag="laravibe-standards-stubs"
 
 The stubs are published to the application's `stubs` directory. Without them, `make:enum` and `make:resource` generate plain Laravel classes.
 
+Upgrading from v0.7? Resource timestamps are now ISO 8601 strings (`2026-07-24T12:00:00+00:00`) instead of `Y-m-d H:i:s`, and `fromValueOrFail()` no longer falls back to a case-insensitive name match: use `tryFromName()` for names.
+
 Upgrading from `softpulze/laravibe-standards`? Require `thesoftpulze/laravibe-standards` instead and rename `SoftPulze\LaravibeStandards` imports to `TheSoftPulze\LaravibeStandards`.
 
 ## Usage

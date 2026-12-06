@@ -172,8 +172,8 @@ it('resolves timestamps', function () {
 
     $result = $resource->resolve();
 
-    expect($result)->toHaveKey('created_at', '2026-07-24 12:00:00');
-    expect($result)->toHaveKey('updated_at', '2026-07-25 14:30:00');
+    expect($result)->toHaveKey('created_at', '2026-07-24T12:00:00+00:00');
+    expect($result)->toHaveKey('updated_at', '2026-07-25T14:30:00+00:00');
 });
 
 it('resolves soft delete timestamps', function () {
@@ -193,9 +193,9 @@ it('resolves soft delete timestamps', function () {
 
     $result = $resource->resolve();
 
-    expect($result)->toHaveKey('created_at', '2026-07-24 12:00:00');
-    expect($result)->toHaveKey('updated_at', '2026-07-25 14:30:00');
-    expect($result)->toHaveKey('deleted_at', '2026-07-26 10:00:00');
+    expect($result)->toHaveKey('created_at', '2026-07-24T12:00:00+00:00');
+    expect($result)->toHaveKey('updated_at', '2026-07-25T14:30:00+00:00');
+    expect($result)->toHaveKey('deleted_at', '2026-07-26T10:00:00+00:00');
 });
 
 it('handles absent timestamps gracefully', function () {

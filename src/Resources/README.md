@@ -96,7 +96,7 @@ $this->timestamps()            // created_at, updated_at
 $this->softDeleteTimestamps()  // created_at, updated_at, deleted_at
 ```
 
-Each timestamp outputs the date in `Y-m-d H:i:s` format using the model's existing Carbon instance.
+Each timestamp outputs the model's Carbon instance as an ISO 8601 string with its UTC offset, for example `2026-07-24T12:00:00+00:00`, matching how DTOs serialize dates. Pass a `resolver` to `attribute()` for another format.
 
 ## Inertia integration
 

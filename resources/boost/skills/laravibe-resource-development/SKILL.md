@@ -71,7 +71,7 @@ final class UserResource extends AppResource
 | `attribute('name')`                         | `name`, always present (`null` if missing)                                   |
 | `optionalAttribute('email_verified_at')`    | only when the attribute is in the model's raw attributes (not accessors)     |
 | `relation('posts')`                         | only when the relation is eager loaded, so it never causes a lazy-load query |
-| `createdAt()`, `updatedAt()`, `deletedAt()` | the timestamp as `Y-m-d H:i:s`, only when selected                           |
+| `createdAt()`, `updatedAt()`, `deletedAt()` | the timestamp as ISO 8601 (`2026-07-24T12:00:00+00:00`), only when selected  |
 | `timestamps()`                              | `createdAt()` and `updatedAt()`                                              |
 | `softDeleteTimestamps()`                    | `timestamps()` and `deletedAt()`                                             |
 
