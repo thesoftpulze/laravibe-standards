@@ -94,7 +94,7 @@ trait FlexibleJsonResource
             $dateTime = $this->{$key};
 
             return [
-                $key => $dateTime?->toDateTimeString(),
+                $key => $dateTime?->toIso8601String(),
             ];
         });
     }

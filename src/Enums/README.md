@@ -32,7 +32,7 @@ The base concern exposes these 8 methods:
 5. `names(): array<int, string>`
 6. `isValidValue(int|string $value): bool`
 7. `isValidName(string $name): bool`
-8. `fromValueOrFail(int|string $value): self`
+8. `fromValueOrFail(int|string $value): self`: matches the backing value (the exact case name for unit enums) and throws `InvalidArgumentException` otherwise. Use `tryFromName()` to look up a case by name.
 
 ### Optional Method
 

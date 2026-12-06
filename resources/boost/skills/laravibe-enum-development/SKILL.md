@@ -70,7 +70,7 @@ enum InvoiceStatus: int
 | `InvoiceStatus::isValidValue(2)`        | `true`; the comparison is strict, so `'2'` is `false`                                                      |
 | `InvoiceStatus::isValidName('paid')`    | `true`; case-insensitive                                                                                   |
 | `InvoiceStatus::tryFromName('paid')`    | `InvoiceStatus::Paid` or `null`; case-insensitive                                                          |
-| `InvoiceStatus::fromValueOrFail(3)`     | `InvoiceStatus::Paid`; falls back to a case-insensitive name match, then throws `InvalidArgumentException` |
+| `InvoiceStatus::fromValueOrFail(3)`     | `InvoiceStatus::Paid`; no name fallback, throws `InvalidArgumentException`                                 |
 
 To change a label, override `label()` on the enum:
 

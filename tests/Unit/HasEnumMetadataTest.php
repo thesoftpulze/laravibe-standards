@@ -74,9 +74,13 @@ it('finds case by unit value (name)', function () {
     expect(Priority::fromValueOrFail('Low'))->toBe(Priority::Low);
 });
 
-it('finds case by name as fallback for backed enum', function () {
-    expect(ToastType::fromValueOrFail('Error'))->toBe(ToastType::Error);
-});
+it('does not fall back to a name match for a backed enum', function () {
+    ToastType::fromValueOrFail('Error');
+})->throws(InvalidArgumentException::class, 'Invalid enum value [Error]');
+
+it('matches unit enum names exactly', function () {
+    Priority::fromValueOrFail('low');
+})->throws(InvalidArgumentException::class, 'Invalid enum value [low]');
 
 it('throws for invalid value', function () {
     ToastType::fromValueOrFail(99);
