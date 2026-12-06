@@ -29,7 +29,7 @@ final class MakeDTOCommand extends GeneratorCommand
      *
      * @var string
      */
-    protected $type = 'Class';
+    protected $type = 'DTO';
 
     /**
      * Get the stub file for the generator.
@@ -66,7 +66,7 @@ final class MakeDTOCommand extends GeneratorCommand
      */
     private function resolveStubPath(string $stub): string
     {
-        $published = base_path('stubs/'.$stub);
+        $published = $this->laravel->basePath('stubs/'.$stub);
 
         return file_exists($published)
             ? $published

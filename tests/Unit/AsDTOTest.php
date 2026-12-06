@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use TheSoftPulze\LaravibeStandards\Tests\Fixtures\AccountDTO;
 use TheSoftPulze\LaravibeStandards\Tests\Fixtures\AccountStatus;
 use TheSoftPulze\LaravibeStandards\Tests\Fixtures\ContactDTO;
+use TheSoftPulze\LaravibeStandards\Tests\Fixtures\EventDTO;
 use TheSoftPulze\LaravibeStandards\Tests\Fixtures\StrictDTO;
 use TheSoftPulze\LaravibeStandards\Tests\Fixtures\UserProfileDTO;
 use TheSoftPulze\LaravibeStandards\Tests\Fixtures\UserRole;
@@ -418,4 +419,55 @@ it('preserves enum and datetime types when using with()', function () {
     expect($updated->email)->toBe('new@example.com');
     expect($updated->status)->toBe(AccountStatus::Active);
     expect($updated->role)->toBe(UserRole::Admin);
+});
+
+// iterable and object types
+
+function eventPayload(array $overrides = []): array
+{
+    return [
+        'title' => 'Launch',
+        'startsAt' => new DateTimeImmutable('2024-01-01 10:00:00.123456'),
+        'tags' => ['a', 'b'],
+        'context' => (object) ['source' => 'web'],
+        'attendees' => collect(['Alice']),
+        ...$overrides,
+    ];
+}
+
+it('accepts arrays and traversables for iterable parameters', function () {
+    expect(EventDTO::fromArray(eventPayload())->tags)->toBe(['a', 'b']);
+
+    $generator = (fn () => yield 'c')();
+
+    expect(EventDTO::fromArray(eventPayload(['tags' => $generator]))->tags)->toBe($generator);
+});
+
+it('accepts any object for object parameters', function () {
+    $context = (object) ['source' => 'web'];
+
+    expect(EventDTO::fromArray(eventPayload(['context' => $context]))->context)->toBe($context);
+});
+
+it('rejects scalars for iterable and object parameters', function (string $key) {
+    EventDTO::fromArray(eventPayload([$key => 'nope']));
+})->with(['tags', 'context'])->throws(InvalidArgumentException::class, 'Invalid type');
+
+// with() keeps the original values
+
+it('keeps date precision and non-hydratable objects when using with()', function () {
+    $original = EventDTO::fromArray(eventPayload());
+
+    $updated = $original->with(['title' => 'Relaunch']);
+
+    expect($updated->title)->toBe('Relaunch')
+        ->and($updated->startsAt->format('u'))->toBe('123456')
+        ->and($updated->attendees)->toBe($original->attendees)
+        ->and($updated->context)->toBe($original->context);
+});
+
+it('casts override values when using with()', function () {
+    $updated = EventDTO::fromArray(eventPayload())->with(['startsAt' => '2025-02-03T04:05:06+00:00']);
+
+    expect($updated->startsAt->format('c'))->toBe('2025-02-03T04:05:06+00:00');
 });

@@ -69,7 +69,7 @@ final class MakeActionCommand extends GeneratorCommand
      */
     private function resolveStubPath(string $stub): string
     {
-        $published = base_path('stubs/'.$stub);
+        $published = $this->laravel->basePath('stubs/'.$stub);
 
         return file_exists($published)
             ? $published

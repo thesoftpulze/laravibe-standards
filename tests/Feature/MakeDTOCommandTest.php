@@ -14,6 +14,7 @@ afterEach(function () {
 
 it('generates a DTO class in the default namespace', function () {
     $this->artisan('make:dto', ['name' => 'UserDTO'])
+        ->expectsOutputToContain('DTO [')
         ->assertSuccessful();
 
     $path = app_path('DTOs/UserDTO.php');
