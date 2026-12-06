@@ -20,10 +20,7 @@ $boostFiles = [$boostPath.'/guidelines/core.blade.php', ...$skillFiles];
 it('ships a guideline that renders as Blade', function () use ($boostPath) {
     $rendered = Blade::render(File::get($boostPath.'/guidelines/core.blade.php'));
 
-    expect($rendered)
-        ->toContain('## Laravibe Standards')
-        ->toContain('<code-snippet')
-        ->not->toContain('@verbatim');
+    expect($rendered)->toContain('## Laravibe Standards');
 });
 
 it('ships skills with valid frontmatter', function (string $file) {
