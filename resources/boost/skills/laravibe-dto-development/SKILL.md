@@ -81,6 +81,7 @@ Values are cast to the parameter type:
 | backed enum                                      | its backing value, or a numeric string for an int-backed enum                    |
 | unit enum                                        | the case name                                                                    |
 | `DateTimeInterface`, `Carbon`, `CarbonImmutable` | date strings and Unix timestamps (as int, in UTC)                                |
+| `iterable`, `object`                             | any iterable, any object                                                         |
 | another DTO (any class with `fromArray()`)       | a nested array                                                                   |
 
 A missing key falls back to the parameter default, then to `null` when the type is nullable. Otherwise, and for any value that can't be cast, an `InvalidArgumentException` is thrown with the class and property name.
@@ -108,7 +109,7 @@ public static function fromModel(User $user): self
 - `toJson()`: JSON of `toArray()`.
 - `toEloquent()`: like `toArray()`, but dates use `Y-m-d H:i:s`. Use it for `Model::create()` and `$model->update()`.
 - `forEloquent(['user_id' => $user->id])`: `toEloquent()` merged with extra attributes.
-- `$dto->with(['bio' => 'New bio'])`: returns a new DTO with the changed values, hydrated and validated again.
+- `$dto->with(['bio' => 'New bio'])`: returns a new DTO with the changed values. Only the overrides are cast and validated; the other properties are carried over unchanged.
 
 ```php
 public function update(UpdateProfileRequest $request, Profile $profile): RedirectResponse

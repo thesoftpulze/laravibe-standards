@@ -20,12 +20,12 @@ class LaravibeStandardsServiceProvider extends ServiceProvider
         }
 
         $this->publishes([
-            __DIR__.'/../stubs/action.stub' => base_path('stubs/action.stub'),
-            __DIR__.'/../stubs/dto.stub' => base_path('stubs/dto.stub'),
-            __DIR__.'/../stubs/enum.stub' => base_path('stubs/enum.stub'),
-            __DIR__.'/../stubs/enum.backed.stub' => base_path('stubs/enum.backed.stub'),
-            __DIR__.'/../stubs/resource.stub' => base_path('stubs/resource.stub'),
-            __DIR__.'/../stubs/resource-collection.stub' => base_path('stubs/resource-collection.stub'),
+            __DIR__.'/../stubs/action.stub' => $this->app->basePath('stubs/action.stub'),
+            __DIR__.'/../stubs/dto.stub' => $this->app->basePath('stubs/dto.stub'),
+            __DIR__.'/../stubs/enum.stub' => $this->app->basePath('stubs/enum.stub'),
+            __DIR__.'/../stubs/enum.backed.stub' => $this->app->basePath('stubs/enum.backed.stub'),
+            __DIR__.'/../stubs/resource.stub' => $this->app->basePath('stubs/resource.stub'),
+            __DIR__.'/../stubs/resource-collection.stub' => $this->app->basePath('stubs/resource-collection.stub'),
         ], ['laravibe-standards', 'laravibe-standards-stubs']);
 
         $this->commands([

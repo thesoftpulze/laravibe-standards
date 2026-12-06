@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TheSoftPulze\LaravibeStandards\Resources;
 
+use Illuminate\Container\Container;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
@@ -69,7 +70,7 @@ class AppResourceCollection extends ResourceCollection
      */
     public function toInertia(?Request $request = null): array
     {
-        $request ??= request();
+        $request ??= Container::getInstance()->make(Request::class);
 
         if ($this->resource instanceof AbstractPaginator || $this->resource instanceof AbstractCursorPaginator) {
             /** @var array<int|string, mixed> $paginated */

@@ -27,22 +27,21 @@ declare(strict_types=1);
 
 namespace App\DTOs\Account;
 
-use TheSoftPulze\LaravibeStandards\DTOs\Concerns\AsDTO;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
+use TheSoftPulze\LaravibeStandards\DTOs\Concerns\AsDTO;
 
 /**
  * @implements Arrayable<string, mixed>
  */
 final readonly class UpdateProfileDTO implements Arrayable, Jsonable
 {
-	use AsDTO;
+    use AsDTO;
 
-	public function __construct(
-		public string $name,
-		public ?string $bio = null,
-	) {
-	}
+    public function __construct(
+        public string $name,
+        public ?string $bio = null,
+    ) {}
 }
 ```
 
@@ -60,8 +59,8 @@ The command creates the class under app/DTOs. It uses the published stub at stub
 
 ```php
 $dto = UpdateProfileDTO::from([
-	'name' => 'Example Name',
-	'bio' => 'I can do something awesome.',
+    'name' => 'Example Name',
+    'bio' => 'I can do something awesome.',
 ]);
 
 $dto = UpdateProfileDTO::fromRequest($request);
@@ -73,11 +72,15 @@ $attributes = $dto->toEloquent();
 
 Request input arrives as strings, so hydration casts it to the constructor types: numeric strings become `int` or `float`, a numeric string matches an int-backed enum case, and a date parameter accepts a date string or an int Unix timestamp (read as UTC). A value that can't be cast, including an unparseable date, throws an `InvalidArgumentException` naming the DTO and the property.
 
+A missing key falls back to the parameter's default, then to `null` when the parameter is nullable. Any other missing key throws an `InvalidArgumentException`.
+
 ## Immutably Updating a DTO
+
+`with()` keeps the current property values as they are and only casts the overrides, so dates keep their precision and objects such as collections are carried over unchanged.
 
 ```php
 $updated = $dto->with([
-	'bio' => 'Updated profile bio',
+    'bio' => 'Updated profile bio',
 ]);
 ```
 
@@ -93,7 +96,7 @@ If you need to merge extras such as derived keys, forEloquent remains available:
 
 ```php
 UserProfile::create($dto->forEloquent([
-	'source' => 'import',
+    'source' => 'import',
 ]));
 ```
 
@@ -104,10 +107,10 @@ Custom constructors stay lightweight and delegate to fromArray:
 ```php
 public static function fromModel(User $user): static
 {
-	return static::fromArray([
-		'name' => $user->name,
-		'bio' => $user->bio,
-	]);
+    return static::fromArray([
+        'name' => $user->name,
+        'bio' => $user->bio,
+    ]);
 }
 ```
 

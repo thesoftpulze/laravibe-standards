@@ -147,8 +147,10 @@ trait AsDTO
      */
     public function with(array $overrides): static
     {
+        $current = array_intersect_key(get_object_vars($this), static::constructorMetadata()['allowedKeys']);
+
         /** @var array<string, mixed> $payload */
-        $payload = array_merge($this->toArray(), $overrides);
+        $payload = array_merge($current, $overrides);
 
         return static::fromArray($payload);
     }
@@ -350,6 +352,18 @@ trait AsDTO
                     break;
                 case 'array':
                     if (is_array($value)) {
+                        return ['matched' => true, 'value' => $value];
+                    }
+
+                    break;
+                case 'iterable':
+                    if (is_iterable($value)) {
+                        return ['matched' => true, 'value' => $value];
+                    }
+
+                    break;
+                case 'object':
+                    if (is_object($value)) {
                         return ['matched' => true, 'value' => $value];
                     }
 

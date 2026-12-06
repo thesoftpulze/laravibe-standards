@@ -19,6 +19,11 @@
   ],
   "require": {
     "php": "^8.4",
+    "illuminate/console": "^13.0",
+    "illuminate/container": "^13.0",
+    "illuminate/contracts": "^13.0",
+    "illuminate/http": "^13.0",
+    "illuminate/pagination": "^13.0",
     "illuminate/support": "^13.0"
   },
   "require-dev": {

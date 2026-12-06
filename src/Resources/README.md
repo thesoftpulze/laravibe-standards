@@ -80,7 +80,7 @@ $this->attribute('status', resolver: fn (Status $s): string => $s->value)
 ```
 
 ### `optionalAttribute(string $key, ...)`
-Same as `attribute()` but only includes the field if it exists on the underlying model.
+Same as `attribute()` but only includes the field if it exists in the model's raw attributes (`getAttributes()`), for example when it was selected. Accessors and `$appends` attributes are not raw attributes, so use `attribute()` or `$this->when()` for them.
 
 ### `relation(string $key, ?Closure $resolver = null, ...)`
 Only serializes a relation if it was eager-loaded, preventing N+1 queries:
