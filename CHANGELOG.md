@@ -1,6 +1,31 @@
 # Release Notes
 
-## [Unreleased](https://github.com/thesoftpulze/laravibe-standards/compare/v0.7.2...HEAD)
+## [Unreleased](https://github.com/thesoftpulze/laravibe-standards/compare/v0.8.0...HEAD)
+
+## [v0.8.0](https://github.com/thesoftpulze/laravibe-standards/compare/v0.7.2...v0.8.0) - 2026-12-06
+
+<!-- Release notes generated using configuration in .github/release.yml at v0.8.0 -->
+### What's Changed
+
+#### Breaking Changes
+
+* fix!: drop name fallback in fromValueOrFail and output ISO 8601 resource timestamps by @ashokbaruaakas in https://github.com/thesoftpulze/laravibe-standards/pull/25
+
+#### Bug Fixes
+
+* fix: DTO casting for int-backed enums and timestamps, cursor pagination meta by @ashokbaruaakas in https://github.com/thesoftpulze/laravibe-standards/pull/23
+* fix: keep values in DTO with(), accept iterable/object types, declare Illuminate deps by @ashokbaruaakas in https://github.com/thesoftpulze/laravibe-standards/pull/24
+
+#### Documentation
+
+* docs: trim Boost guideline and skills to reduce agent token usage by @ashokbaruaakas in https://github.com/thesoftpulze/laravibe-standards/pull/26
+
+#### Dependencies
+
+* chore(deps): bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.2.1 by @dependabot[bot] in https://github.com/thesoftpulze/laravibe-standards/pull/21
+* chore(deps): bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/thesoftpulze/laravibe-standards/pull/22
+
+**Full Changelog**: https://github.com/thesoftpulze/laravibe-standards/compare/v0.7.2...v0.8.0
 
 ## [v0.7.2](https://github.com/thesoftpulze/laravibe-standards/compare/v0.7.1...v0.7.2) - 2026-10-27
 
